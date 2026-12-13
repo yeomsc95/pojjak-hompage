@@ -820,6 +820,31 @@
   .sheet-overlay.open .done .ok{animation:pop .45s var(--ease)}
   @keyframes pop{0%{transform:scale(.6);opacity:0}100%{transform:none;opacity:1}}
   .done p{font-size:16px;color:var(--g600);margin:8px 0 32px}
+  /* 간편문의 첫 단계: 매장 유형 고르기 (카카오 비즈니스 "서비스 선택" 화면처럼 카드를 골라 "다음") */
+  .itypes{display:grid;gap:10px;margin-bottom:24px}
+  .itype{position:relative;display:flex;align-items:center;gap:14px;padding:18px 16px;border:1px solid var(--g200);border-radius:18px;
+    background:#fff;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:border-color .15s,box-shadow .2s,background-color .15s}
+  .itype:hover{border-color:var(--g300)}
+  .itype.on{border-color:var(--blue);box-shadow:0 0 0 1px var(--blue);background:#f7fbff}
+  .itype.focus{outline:2px solid var(--blue);outline-offset:2px}
+  .itype input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+  .it-chk{flex:none;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--g300);color:var(--g300);display:grid;place-items:center;
+    transition:background-color .15s,border-color .15s,color .15s}
+  .it-chk svg{width:14px;height:14px}
+  .itype.on .it-chk{background:var(--blue);border-color:var(--blue);color:#fff}
+  .it-txt{flex:1;min-width:0}
+  .it-txt b{display:block;font-size:17px;font-weight:700;letter-spacing:-.03em;line-height:1.4}
+  .it-txt small{display:block;font-size:14px;color:var(--g600);line-height:1.5;margin-top:3px}
+  .it-ic{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center}
+  .it-ic svg{width:20px;height:20px}
+  .it-ic.store{background:var(--blue-soft);color:var(--blue)}
+  .it-ic.share{background:#dff5f3;color:#0b8f8a}   /* 뽀짝 로고의 청록 */
+  .it-picked{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--g50);border-radius:14px;
+    padding:10px 8px 10px 16px;margin:-8px 0 24px;font-size:15px;color:var(--g700)}
+  .it-picked b{color:var(--g900)}
+  .it-change{flex:none;background:none;border:0;color:var(--blue);font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;
+    padding:8px 10px;border-radius:10px;transition:.15s}
+  .it-change:hover{background:var(--blue-soft)}
 
   /* ===== 등장 애니메이션 ===== */
   .reveal{opacity:0;transform:translateY(28px);transition:opacity .8s var(--ease),transform .8s var(--ease);transition-delay:var(--d,0s)}
@@ -1582,9 +1607,30 @@
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="inquiryTitle">
     <div class="grab"></div>
     <button class="sheet-close" onclick="closeInquiry()" aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
-    <div id="inquiryForm">
+    <!-- 1단계: 매장 유형 고르기. 고른 값은 접수함의 문의 유형 앞에 붙는다(예: "여러 매장 공유 · 도입 문의") -->
+    <div id="inquiryType">
+      <h3>어떤 매장에서 사용하실 예정인가요?</h3>
+      <p class="sub">선택해 주시면 맞춰서 안내해 드릴게요.</p>
+      <div class="itypes" role="radiogroup" aria-label="매장 유형">
+        <label class="itype">
+          <input type="radio" name="itype" value="단독 매장">
+          <span class="it-chk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+          <span class="it-txt"><b>유형1. 단독 매장형</b><small>우리 매장만의 스탬프를 운영하실 수 있어요. <span style="white-space:nowrap">방문·쿠폰</span> 현황도 휴대폰으로 바로 확인하실 수 있어요.</small></span>
+          <span class="it-ic store"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4"/><path d="M2 7h20"/><path d="M22 7v3a2 2 0 0 1-2 2 2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 16 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 12 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 8 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 4 12a2 2 0 0 1-2-2V7"/></svg></span>
+        </label>
+        <label class="itype">
+          <input type="radio" name="itype" value="여러 매장 공유">
+          <span class="it-chk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+          <span class="it-txt"><b>유형2. 여러 매장 공유형</b><small>체인점·전통시장처럼 여러 매장에서 스탬프 하나를 함께 사용하실 수 있어요. <span style="white-space:nowrap">방문·쿠폰</span> 현황은 전체 또는 매장별로 확인하실 수 있어요.</small></span>
+          <span class="it-ic share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></span>
+        </label>
+      </div>
+      <button type="button" class="btn btn-primary submit" id="itypeNext" disabled>다음</button>
+    </div>
+    <div id="inquiryForm" style="display:none">
       <h3 id="inquiryTitle">간편 문의</h3>
       <p class="sub">문의를 남겨 주시면 순서대로 연락드릴게요.</p>
+      <div class="it-picked"><span><b id="itypePicked"></b> 문의</span><button type="button" class="it-change" id="itypeChange">바꾸기</button></div>
       <form onsubmit="return submitInquiry(event)">
         <div class="field">
           <label for="inqName">이름</label>
@@ -1595,6 +1641,16 @@
           <!-- "-"나 띄어쓰기를 넣어도 받는다(2026-11-26): 예전엔 pattern이 숫자만 허용해서 "010-1234-5678"을 치면 브라우저가 막았다.
                보낼 때 스크립트가 숫자만 남기고 자릿수를 확인한다(submitInquiry) -->
           <input id="inqPhone" type="tel" name="phone" placeholder="예) 010-1234-5678" inputmode="tel" autocomplete="tel" maxlength="20" required>
+        </div>
+        <!-- 유형2(여러 매장 공유)를 골랐을 때만 보인다. 값은 접수함 메모에 "매장 수: …"로 들어간다 -->
+        <div class="field" id="countField" style="display:none">
+          <span class="lbl">함께 사용하실 매장 수 <span style="font-weight:500;color:var(--g500)">(선택)</span></span>
+          <div class="chips">
+            <label class="chip"><input type="radio" name="count" value="2~5곳"><span>2~5곳</span></label>
+            <label class="chip"><input type="radio" name="count" value="6~20곳"><span>6~20곳</span></label>
+            <label class="chip"><input type="radio" name="count" value="20곳 이상"><span>20곳 이상</span></label>
+            <label class="chip"><input type="radio" name="count" value="미정"><span>아직 정하지 않았어요</span></label>
+          </div>
         </div>
         <div class="field">
           <span class="lbl">어떤 게 궁금하세요?</span>
@@ -1929,8 +1985,7 @@
   const isOpen=()=>modal.classList.contains('open');
   function openInquiry(){
     setMenu(false);   // 메뉴를 연 채 상단 "문의하기"를 누른 경우
-    document.getElementById('inquiryForm').style.display='block';
-    document.getElementById('inquiryDone').style.display='none';
+    showInquiryStep('inquiryType');   // 열 때마다 유형 고르기부터. 전에 고른 유형은 그대로 골라져 있다
     document.getElementById('memoField').style.display='none';
     if(isOpen())return;
     // 스크롤바가 사라지면서 페이지가 옆으로 밀리지 않게 그 폭만큼 채운다
@@ -1950,6 +2005,32 @@
     if(history.state&&history.state.inquiry)history.back();   // 열 때 쌓은 기록도 되돌린다
   }
   addEventListener('popstate',()=>{if(isOpen())hideInquiry()});
+
+  // 간편문의 단계: 유형 고르기(inquiryType) → 연락처(inquiryForm) → 접수 완료(inquiryDone)
+  function showInquiryStep(id){
+    ['inquiryType','inquiryForm','inquiryDone'].forEach(s=>{document.getElementById(s).style.display=s===id?'block':'none'});
+    sheet.scrollTop=0;
+  }
+  const itypes=[...document.querySelectorAll('.itype')],itypeNext=document.getElementById('itypeNext');
+  const pickedIType=()=>{const r=document.querySelector('input[name="itype"]:checked');return r?r.value:''};
+  function syncIType(){
+    itypes.forEach(c=>c.classList.toggle('on',c.querySelector('input').checked));
+    itypeNext.disabled=!pickedIType();
+  }
+  itypes.forEach(c=>{
+    const r=c.querySelector('input');
+    r.addEventListener('change',syncIType);
+    r.addEventListener('focus',()=>{if(r.matches(':focus-visible'))c.classList.add('focus')});
+    r.addEventListener('blur',()=>c.classList.remove('focus'));
+  });
+  addEventListener('pageshow',syncIType);   // 뒤로 가기로 돌아오면 브라우저가 고른 값을 늦게 되살린다
+  itypeNext.addEventListener('click',()=>{
+    const t=pickedIType();if(!t)return;
+    document.getElementById('itypePicked').textContent=t==='단독 매장'?'단독 매장형':'여러 매장 공유형';
+    document.getElementById('countField').style.display=t==='여러 매장 공유'?'block':'none';
+    showInquiryStep('inquiryForm');
+  });
+  document.getElementById('itypeChange').addEventListener('click',()=>showInquiryStep('inquiryType'));
   modal.addEventListener('click',e=>{if(e.target===modal)closeInquiry()});
   addEventListener('keydown',e=>{if(e.key==='Escape')closeInquiry()});
 
@@ -1989,11 +2070,17 @@
       form.phone.focus();
       return false;
     }
+    // 접수함에 "(여러 매장 공유 · 도입 문의)"처럼 보이게 유형을 앞에 붙인다. topic 칸은 30자까지라 짧게
+    const itype=pickedIType();
+    const memoLines=[];
+    const count=itype==='여러 매장 공유'&&form.querySelector('input[name="count"]:checked');
+    if(count)memoLines.push('매장 수: '+count.value);
+    if(topicVal==='기타'&&form.memo&&form.memo.value.trim())memoLines.push(form.memo.value.trim());
     const body={
       name:form.name.value.trim(),
       phone,
-      topic:topicVal,
-      memo:(topicVal==='기타'&&form.memo)?form.memo.value.trim():''
+      topic:itype?itype+' · '+topicVal:topicVal,
+      memo:memoLines.join('\n')
     };
     btn.disabled=true;const old=btn.textContent;btn.textContent='접수 중...';
     try{
@@ -2005,9 +2092,9 @@
       const data=await res.json().catch(()=>({}));
       if(res.ok){
         form.reset();
+        document.querySelectorAll('input[name="itype"]').forEach(r=>{r.checked=false});syncIType();   // 유형 고르기는 form 밖이라 따로 비운다
         document.getElementById('memoField').style.display='none';
-        document.getElementById('inquiryForm').style.display='none';
-        document.getElementById('inquiryDone').style.display='block';
+        showInquiryStep('inquiryDone');
       }else{
         alert((data&&data.message)||'접수하지 못했어요. 잠시 후 다시 시도해 주세요.');
       }
