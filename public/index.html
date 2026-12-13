@@ -2034,7 +2034,8 @@
   addEventListener('keydown',e=>{if(e.key==='Escape')closeInquiry()});
 
   // 휴대폰 시트: 위의 손잡이를 보면 다들 아래로 끌어내린다. 내용이 맨 위일 때만 끌려 내려오고,
-  // 100px 넘게 내리면 닫힌다. 위로 미는 건 그대로 내용 스크롤이다.
+  // 220px 넘게(화면 아래로 확실히) 내려야 닫힌다. 예전엔 100px이라 내용 보려고 살짝
+  // 당기거나 실수로도 너무 쉽게 닫혔다(피드백). 닫기는 X 버튼이 기본이고 드래그는 보조다.
   const phoneSheet=matchMedia('(max-width:600px)');
   let dragFrom=null,dragDy=0;
   sheet.addEventListener('touchstart',e=>{
@@ -2052,7 +2053,7 @@
   const endDrag=()=>{
     if(dragFrom===null)return;
     dragFrom=null;sheet.classList.remove('dragging');sheet.style.transform='';
-    if(dragDy>100)closeInquiry();
+    if(dragDy>220)closeInquiry();
   };
   sheet.addEventListener('touchend',endDrag);sheet.addEventListener('touchcancel',endDrag);
 
