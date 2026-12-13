@@ -1661,9 +1661,9 @@
             <label class="chip"><input type="radio" name="topic" value="기타"><span>기타</span></label>
           </div>
         </div>
-        <div class="field" id="memoField" style="display:none">
-          <span class="lbl">어떤 점이 궁금하신가요?</span>
-          <textarea id="inqMemo" name="memo" placeholder="문의 내용을 자유롭게 적어 주세요"></textarea>
+        <div class="field" id="memoField">
+          <span class="lbl">더 궁금하신 점이 있나요? (선택)</span>
+          <textarea id="inqMemo" name="memo" placeholder="예) 전주에서도 되나요? / 밤 장사인데 괜찮을까요?"></textarea>
         </div>
         <label class="agree">
           <input type="checkbox" required>
@@ -1986,7 +1986,6 @@
   function openInquiry(){
     setMenu(false);   // 메뉴를 연 채 상단 "문의하기"를 누른 경우
     showInquiryStep('inquiryType');   // 열 때마다 유형 고르기부터. 전에 고른 유형은 그대로 골라져 있다
-    document.getElementById('memoField').style.display='none';
     if(isOpen())return;
     // 스크롤바가 사라지면서 페이지가 옆으로 밀리지 않게 그 폭만큼 채운다
     root.style.paddingRight=(innerWidth-root.clientWidth)+'px';
@@ -2075,7 +2074,7 @@
     const memoLines=[];
     const count=itype==='여러 매장 공유'&&form.querySelector('input[name="count"]:checked');
     if(count)memoLines.push('매장 수: '+count.value);
-    if(topicVal==='기타'&&form.memo&&form.memo.value.trim())memoLines.push(form.memo.value.trim());
+    if(form.memo&&form.memo.value.trim())memoLines.push(form.memo.value.trim());
     const body={
       name:form.name.value.trim(),
       phone,
@@ -2093,7 +2092,6 @@
       if(res.ok){
         form.reset();
         document.querySelectorAll('input[name="itype"]').forEach(r=>{r.checked=false});syncIType();   // 유형 고르기는 form 밖이라 따로 비운다
-        document.getElementById('memoField').style.display='none';
         showInquiryStep('inquiryDone');
       }else{
         alert((data&&data.message)||'접수하지 못했어요. 잠시 후 다시 시도해 주세요.');
@@ -2105,12 +2103,6 @@
     }
     return false;
   }
-  // '기타'를 고를 때만 메모 입력란을 보여준다.
-  document.querySelectorAll('input[name="topic"]').forEach(function(r){
-    r.addEventListener('change',function(){
-      document.getElementById('memoField').style.display=(r.value==='기타'&&r.checked)?'block':'none';
-    });
-  });
   window.openInquiry=openInquiry;window.closeInquiry=closeInquiry;window.submitInquiry=submitInquiry;
 </script>
 </body>
