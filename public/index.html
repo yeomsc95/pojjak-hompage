@@ -820,6 +820,12 @@
   .agree .req{color:var(--blue);font-weight:600}
   .submit{width:100%;padding:17px;font-size:17px;border-radius:16px}
   .submit:disabled{background:var(--g300);cursor:default;transform:none}
+  /* 문의 창 아래 "카카오톡으로 문의": 버튼보다 눈에 덜 띄게 글자 한 줄 + 카카오 노란 동그라미 */
+  .sheet-kakao{margin:18px 0 0;text-align:center;font-size:14px;color:var(--g500)}
+  .sheet-kakao a{display:inline-flex;align-items:center;gap:5px;margin-left:2px;color:var(--g800);font-weight:600;
+    text-decoration:underline;text-underline-offset:3px}
+  .sheet-kakao .kk{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#fee500;color:#191919}
+  .sheet-kakao .kk svg{width:12px;height:12px}
   .done{text-align:center;padding:16px 0 0}
   .done .ok{width:72px;height:72px;margin:0 auto 24px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center}
   .done .ok svg{width:34px;height:34px}
@@ -1689,6 +1695,10 @@
         <button type="submit" class="btn btn-primary submit">문의 남기기</button>
       </form>
     </div>
+    <!-- 양식 쓰기가 귀찮은 사장님이 창을 닫고 떠나지 않게, 카카오톡 채팅으로 넘어갈 길을 둔다(2026-12-14).
+         첫 화면 버튼은 하나로 두고(히어로 주석), 첫 화면·헤더 어느 "문의하기"로 들어와도 1·2단계 아래에 보인다.
+         접수 완료 화면에서는 숨긴다(showInquiryStep) -->
+    <p class="sheet-kakao" id="sheetKakao">양식이 번거로우시면 <a href="https://pf.kakao.com/_EdcxmX/chat" target="_blank" rel="noopener"><span class="kk"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3.5c-5.25 0-9.5 3.33-9.5 7.44 0 2.62 1.74 4.92 4.36 6.25l-.98 3.6c-.08.3.26.54.52.37l4.3-2.85c.42.04.85.07 1.3.07 5.25 0 9.5-3.33 9.5-7.44S17.25 3.5 12 3.5z"/></svg></span>카카오톡으로 문의</a></p>
     <div id="inquiryDone" class="done" style="display:none">
       <div class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
       <h3>문의가 접수됐어요</h3>
@@ -2025,6 +2035,7 @@
   // 간편문의 단계: 유형 고르기(inquiryType) → 연락처(inquiryForm) → 접수 완료(inquiryDone)
   function showInquiryStep(id){
     ['inquiryType','inquiryForm','inquiryDone'].forEach(s=>{document.getElementById(s).style.display=s===id?'block':'none'});
+    document.getElementById('sheetKakao').hidden=id==='inquiryDone';
     sheet.scrollTop=0;
   }
   const itypes=[...document.querySelectorAll('.itype')],itypeNext=document.getElementById('itypeNext');
