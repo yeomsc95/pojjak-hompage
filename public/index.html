@@ -714,7 +714,7 @@
 
   /* ===== 요금 ===== */
   /* 광고로 들어온 사장님이 제일 먼저 찾는 게 가격이라 숨기지 않고 보여준다(2026-11-24).
-     요금: 월 3만 원, 태블릿 비용·설치비는 따로 안 받음. 약정·부가세는 정해지지 않아 적지 않았다 - 정해지면 .pc-note로 추가 */
+     요금: 월 3만 원, 태블릿 비용·설치비는 따로 안 받음. 부가세는 별도(대표 결정 2026-12-22) - 가격 옆 .pc-note */
   /* 제공 태블릿 쇼케이스(2026-11-26): 아이뮤즈 제품 사진(앞·뒤 두 대, 어두운 배경)을 그대로 쓴다.
      사진은 아이뮤즈와 계약 관계라 쓴다(대표 확인). 원본은 제품 홍보 페이지 캡처(728x752) - 고해상도 원본을 받으면 tablet-showcase.jpg만 바꾼다.
      앞쪽 화면에 뽀짝 메인 화면을 원근 변환으로 끼웠다가 뺐다(대표 의견 2026-11-26): 뽀짝 화면은 첫 화면 데모에서 이미 크게 보여주고,
@@ -749,6 +749,7 @@
   .pc-name{font-size:17px;font-weight:600;color:var(--g600)}
   .pc-price{margin-top:6px;font-size:24px;font-weight:700;color:var(--g900);letter-spacing:-.03em}
   .pc-price b{font-size:56px;letter-spacing:-.045em;line-height:1.15}
+  .pc-note{display:inline-block;margin-left:8px;font-size:16px;font-weight:500;letter-spacing:0;color:var(--g500);white-space:nowrap}
   .pc-day{margin-top:4px;font-size:16px;font-weight:500;color:var(--g500)}  /* 가격을 보는 순간 "비싼가?"에 바로 답한다: 다시 온 손님 몇 명이면 요금만큼인지(2026-11-25).
      계산일 뿐 효과를 약속하지 않는다 - "늘어요"가 아니라 "~만 다시 와도"로 쓴다 */
   .pc-even{margin-top:20px;padding:14px 18px;border-radius:16px;background:var(--g50);
@@ -1548,7 +1549,7 @@
     </div>
     <div class="price-card reveal" style="--d:.08s">
       <p class="pc-name">뽀짝 스탬프 적립</p>
-      <p class="pc-price">월 <b>30,000</b>원</p>
+      <p class="pc-price">월 <b>30,000</b>원<span class="pc-note">부가세 별도</span></p>
       <!-- "하루 1,000원꼴이에요" → "하루 1,000원"은 숫자만 남아 심심했다. "하루 1,000원으로 단골 마케팅을 시작해요"도 써 봤지만
            대표가 짧고 자신 있는 "하루 1,000원이면 충분해요"를 골랐다(2026-11-26) -->
       <p class="pc-day">하루 1,000원이면 충분해요</p>
