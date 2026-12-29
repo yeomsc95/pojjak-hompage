@@ -249,6 +249,64 @@
   .feat-txt .nb{display:inline-block}  /* 좁은 폰에서 "한 / 화면에"처럼 갈라지지 않게 */
   .feat h3{font-size:21px;font-weight:700;letter-spacing:-.03em;margin-bottom:6px}
   .feat p{font-size:16px;color:var(--g600);line-height:1.6}
+  /* 대기 화면 광고(선택 기능, 2026-12-29): 화면 예시 카드 아래에 따로 둔 흰 카드. 태블릿이 쉴 때 매장 광고를 띄울 수 있다는 것
+     (앱의 "대기화면 광고")을 보여준다. 요금 칸 제품 사진의 화면에 끼워 봤다가 뺐다(대표 의견) - 그 자리는 "태블릿을 무료로 준다"만 말한다.
+     태블릿은 정면 모습으로 그린 것이다(대표 의견: 정면으로, 배경 없이). 제품 사진에서 오려 기울어진 채 어두운 카드에 넣어 봤는데 광고가 비스듬해서 바꿨다.
+     광고 그림: tablet-ad-cafe.webp는 홈페이지 예시 매장(브라운빈카페)으로 새로 그린 것, tablet-ad-hair.webp는 실제 매장이 쓰는 광고(대표가 써도 된다고 함).
+     카페 광고의 누적 방문 100번 보상은 "프리미엄 원두 세트 선물"(대표 의견 2026-12-29: "한 달 내내 커피 무료"는 기간이 애매하다,
+     계속 오다 보면 받는 것이니 통 큰 선물이 좋다). 그림 원본은 저장소 밖 E:/source/coupon/ad-images/src/tablet-ad-cafe.html.
+     실제 매장 이름이 든 그림을 예시로 더 넣을 때는 대표에게 먼저 물어본다 */
+  .adshow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,500px);align-items:center;gap:0 44px;margin-top:16px;padding:48px 52px 52px 60px;
+    border-radius:28px;background:#fff}
+  .adshow-k{display:inline-block;margin-bottom:14px;padding:5px 12px;border-radius:999px;background:var(--blue-soft);
+    font-size:13.5px;font-weight:700;letter-spacing:-.01em;color:var(--blue)}
+  .adshow h3{font-size:clamp(24px,3vw,30px);font-weight:700;letter-spacing:-.03em;line-height:1.35}
+  .adshow h3 em{font-style:normal;color:var(--blue)}
+  .adshow-d{margin-top:12px;font-size:16px;font-weight:500;line-height:1.6;color:var(--g600)}
+  .adshow-d .nb{display:inline-block}
+  /* 정면 태블릿: 검은 테두리(폭의 3.2%) + 위쪽 가운데 카메라 + 16:10 화면. 크기를 %로 잡아 폭에 따라 통째로 줄어든다 */
+  .ad-tab{position:relative;padding:3.2%;border-radius:5%/7.7%;background:#14161b;
+    box-shadow:0 0 0 1.5px #646b7b,0 28px 56px rgba(0,29,58,.2)}
+  .ad-tab::before{content:"";position:absolute;left:50%;top:2.45%;width:1.1%;aspect-ratio:1;border-radius:50%;background:#30343f;transform:translate(-50%,-50%)}
+  .ad-scr{position:relative;aspect-ratio:16/10;overflow:hidden;border-radius:1.4%/2.2%;background:#1c1d22}
+  .ad-scr img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover}
+  /* 두 번째 광고가 위에서 떴다 사라졌다 한다(한 장에 4초쯤). 움직임을 줄인 기기에서는 첫 장만 */
+  .ad-scr img+img{opacity:0;animation:adSwap 9s infinite}
+  @keyframes adSwap{0%,44%{opacity:0}52%,92%{opacity:1}100%{opacity:0}}
+  @media(prefers-reduced-motion:reduce){.ad-scr img+img{animation:none}}
+  /* 카드 아래쪽: 광고 말고도 태블릿 동작을 매장이 고를 수 있다는 것을 묶음(광고·스탬프 적립·쿠폰)별로 알린다(대표 의견 2026-12-29:
+     처음엔 칩 5개 한 줄이었고, 더 다양하게 적어 달라고 해서 늘렸다). 칩은 전부 실제 관리자 설정에 있는 선택이다
+     (pojjak-tablet admin_settings_popup.dart) - 설정이 바뀌면 여기도 맞추고, 없는 기능은 적지 않는다.
+     광고: 이미지 "변경", "움직이는 GIF도 돼요", 뜨는 시간 10초·30초·1분·3분·5분, "무엇으로 닫을까요?"의 "카운터 버튼으로만"(터치로 못 끔)과
+       "터치·버튼 둘 다"(버튼을 누르면 닫히면서 적립이 열림).
+     스탬프 적립: "누가 적립하나요?"의 "손님이 바로"·"버튼 누른 뒤 손님이", "적립 전에 번호 한 번 더 확인", "같은 손님 다시 적립"의 "2시간에 1번"·"24시간에 1번",
+       "적립이 안 될 때 문구". 다시 적립을 막는 시간은 서버가 0~24시간을 다 받지만 태블릿 설정에는 2시간·24시간·제한 없음만 있어서
+       "1~24시간"이라고 적지 않았다 - 태블릿 선택지를 늘리면 그때 고친다.
+     쿠폰: "누가 쿠폰을 쓰나요?"의 "손님이 바로"·"카운터 버튼으로"·"관리자 모드만"(손님은 보기만), "쓰기 전에 한 번 더 확인".
+     서로 바꿔 고르는 선택이 섞여 있어서 칩에 체크 표시를 달지 않는다(다 켜진 것처럼 보임) */
+  .adshow-opt{grid-column:1/-1;margin-top:40px;padding-top:30px;border-top:1px solid var(--g100)}
+  .adshow-opt-t{font-size:17px;font-weight:700;letter-spacing:-.03em;color:var(--g900)}
+  .adshow-opt-t small{margin-left:10px;font-size:14.5px;font-weight:500;letter-spacing:-.01em;color:var(--g500)}
+  .adshow-grp{display:grid;grid-template-columns:96px minmax(0,1fr);align-items:start;margin-top:10px}
+  .adshow-opt-t+.adshow-grp{margin-top:18px}
+  .adshow-grp-k{padding-top:8px;font-size:14.5px;font-weight:700;letter-spacing:-.02em;line-height:1.5;color:var(--blue)}
+  .adshow-chips{list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+  .adshow-chips li{padding:8px 14px;border-radius:20px;background:var(--g50);
+    font-size:14.5px;font-weight:600;letter-spacing:-.02em;line-height:1.5;color:var(--g700);white-space:nowrap}
+  /* 1000px 아래에서는 글 칸이 너무 좁아져서(920px에서 200px, 설명이 네 줄) 그림을 위로 올린다 */
+  @media(max-width:1000px){
+    .adshow{grid-template-columns:minmax(0,1fr);gap:26px 0;padding:28px 22px 30px;border-radius:24px;text-align:center}
+    .adshow-pic{order:-1;width:100%;max-width:480px;margin:0 auto}
+    .adshow-opt{margin-top:4px;padding-top:26px}
+    .adshow-opt-t small{display:block;margin:3px 0 0}
+    .adshow-grp{grid-template-columns:minmax(0,1fr);gap:8px 0;margin-top:20px}
+    .adshow-opt-t+.adshow-grp{margin-top:20px}
+    .adshow-grp-k{padding-top:0}
+    .adshow-chips{justify-content:center}
+  }
+  @media(max-width:600px){.adshow-chips{gap:6px}.adshow-chips li{padding:7px 12px;font-size:13.5px}}
+  /* 아주 좁은 폰에서는 긴 칩이 카드 안쪽 폭을 넘으므로 두 줄로 접히게 둔다(둥근 값이 20px이라 두 줄이어도 모양이 괜찮다) */
+  @media(max-width:360px){.adshow-chips li{max-width:100%;padding:7px 11px;font-size:13px;letter-spacing:-.03em;white-space:normal;word-break:keep-all}}
   .pp{width:100%;max-width:290px;background:#fff;border-radius:22px;padding:26px 20px 22px;text-align:center;color:#1a1a1a;
     letter-spacing:-.02em;box-shadow:0 24px 60px rgba(0,29,58,.10)}
   .pp-title{font-size:19px;font-weight:700;letter-spacing:-.03em}
@@ -1336,6 +1394,52 @@
         </div>
         <div class="feat-txt"><h3>네이버 리뷰도 QR 한 번에</h3>
         <p><span class="nb">휴대폰으로 QR 찍고,</span> <span class="nb">영수증 인증하면 리뷰 끝.</span></p></div>
+      </div>
+    </div>
+    <!-- 대기 화면 광고(선택 기능): 설명은 스타일의 .adshow 참고. 켜고 끄는 것은 태블릿 관리자 설정 "광고"에서 한다(기본 꺼짐).
+         광고 이미지는 매장이 준비한 것을 등록한다 - 만들어 준다고 쓰지 않는다.
+         "띄워요"가 아니라 "원하면 띄울 수 있어요"로 쓴다(대표 의견 2026-12-29: 안 띄워도 되는 기능이라는 것이 읽혀야 한다) -->
+    <div class="adshow reveal">
+      <div class="adshow-txt">
+        <p class="adshow-k">선택 기능</p>
+        <h3>손님이 없을 땐<br><em>우리 가게 광고판</em></h3>
+        <p class="adshow-d"><span class="nb">원하면 매장 광고를</span> <span class="nb">화면 가득 띄울 수 있어요.</span> <span class="nb">터치하면 바로 스탬프 적립 화면으로.</span></p>
+      </div>
+      <div class="adshow-pic" aria-hidden="true">
+        <div class="ad-tab"><div class="ad-scr"><img src="tablet-ad-cafe.webp" width="960" height="600" alt="" loading="lazy"><img src="tablet-ad-hair.webp" width="960" height="594" alt="" loading="lazy"></div></div>
+      </div>
+      <!-- 동작 고르기: 묶음마다 어떤 설정인지는 스타일의 .adshow-opt 설명 참고 -->
+      <div class="adshow-opt">
+        <p class="adshow-opt-t">원하는 동작만 골라 쓰세요<small>태블릿 설정에서 바로 바꿀 수 있어요</small></p>
+        <div class="adshow-grp">
+          <p class="adshow-grp-k">광고</p>
+          <ul class="adshow-chips">
+            <li>광고 화면은 언제든 교체</li>
+            <li>움직이는 GIF도 가능</li>
+            <li>뜨는 시간 10초~5분</li>
+            <li>터치로 못 끄게</li>
+            <li>카운터 버튼으로 닫고 바로 스탬프 적립</li>
+          </ul>
+        </div>
+        <div class="adshow-grp">
+          <p class="adshow-grp-k">스탬프 적립</p>
+          <ul class="adshow-chips">
+            <li>손님이 바로</li>
+            <li>직원이 버튼을 누른 뒤에</li>
+            <li>번호 한 번 더 확인</li>
+            <li>같은 손님의 적립을 2시간·24시간 동안 막기</li>
+            <li>안내 문구도 매장에 맞게</li>
+          </ul>
+        </div>
+        <div class="adshow-grp">
+          <p class="adshow-grp-k">쿠폰</p>
+          <ul class="adshow-chips">
+            <li>손님이 바로 사용</li>
+            <li>직원 확인 뒤에 사용</li>
+            <li>손님은 보기만</li>
+            <li>쓰기 전 한 번 더 확인</li>
+          </ul>
+        </div>
       </div>
     </div>
   </div>
